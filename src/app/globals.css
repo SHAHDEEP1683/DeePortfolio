@@ -424,7 +424,7 @@ main > section[id] > .text-center.mb-12 { margin-bottom: clamp(1.5rem, 4vh, 2.25
 :root:not(.dark) .contact-copy { border-radius: 3px; background: #fff3c4; border-color: rgba(0,0,0,.08); }
 :root:not(.dark) main .contact-direct [class*="bg-card"]::before { display: none; }
 :root:not(.dark) .contact-formcard input, :root:not(.dark) .contact-formcard textarea { background: #fffdf6; border-radius: 3px; }
-@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* heading over the workspace photo strip */
 .ws-sheet-wrap { flex: 1; min-width: 0; }
@@ -442,7 +442,7 @@ main > section#contact > .text-center.mb-12 { margin-bottom: clamp(.6rem, 2vh, 1
 #contact .text-center > p { margin-top: clamp(.25rem, 1vh, .75rem); font-size: clamp(13px, 1.9vh, 16px); }
 #contact .contact-grid { gap: clamp(1rem, 2.5vh, 2rem); align-items: stretch; }
 #contact .contact-direct h3 { font-size: clamp(14px, 2.2vh, 18px); margin-bottom: clamp(.4rem, 1.2vh, .75rem); }
-#contact .contact-direct ul { display: grid; gap: clamp(.4rem, 1.2vh, .75rem); }
+#contact .contact-direct ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(.4rem, 1.2vh, .75rem); }
 #contact .contact-direct ul > li + li { margin-top: 0; }
 #contact .contact-row { padding: clamp(6px, 1.2vh, 12px) 12px; }
 #contact .contact-row .about-fact__icon { width: clamp(30px, 5vh, 42px); height: clamp(30px, 5vh, 42px); }
@@ -491,7 +491,7 @@ main > section#terminal > .text-center.mb-12 { margin-bottom: clamp(.6rem, 2vh, 
 /* terminal screen: title bar ~44px; the scroll area takes what is left of the screen, max 24rem */
 #terminal .term > .font-code { height: clamp(160px, calc(100svh - 4rem - 210px), 24rem); }
 #terminal .term > .flex:first-child { padding-top: clamp(6px, 1.2vh, 12px); padding-bottom: clamp(6px, 1.2vh, 12px); }
-#terminal .term pre { font-size: clamp(9px, 1.6vh, 14px); line-height: 1.15; }
+#terminal .term pre { font-size: min(clamp(9px, 1.6vh, 14px), calc((100vw - 5rem) / 34.5)); line-height: 1.15; }
 @media (max-width: 900px) { main > section#terminal { min-height: 0; } }
 /* keep the terminal (and contact grid) at full default width inside the one-screen flex sections */
 #terminal > .max-w-4xl, #contact > .contact-grid { width: 100%; }
@@ -576,7 +576,7 @@ main > section#terminal > .text-center.mb-12 { margin-bottom: clamp(.6rem, 2vh, 
 @media (max-width: 640px) { .fx .exp-timeline::after { left: calc(.45rem - 1px); } }
 /* ...and each entry is taped on when the pen reaches it */
 .fx .exp-item > [class*="bg-card"] { transition: opacity .5s ease, translate .6s cubic-bezier(.2,.9,.3,1); }
-.fx .exp-item:not(.is-in) > [class*="bg-card"] { opacity: 0; translate: 36px 0; }
+.fx .exp-item:not(.is-in) > [class*="bg-card"] { opacity: 0; translate: 0 28px; } /* rise from below: a sideways start overflowed the page */
 .fx .exp-item:not(.is-in) .exp-dot { scale: 0; }
 .fx .exp-item.is-in .exp-dot { animation: fx-dot .5s .1s cubic-bezier(.3,1.8,.5,1) both; }
 :root.fx:not(.dark) .exp-item:not(.is-in) > [class*="bg-card"]::before { opacity: 0; }
@@ -634,7 +634,7 @@ main > section#terminal > .text-center.mb-12 { margin-bottom: clamp(.6rem, 2vh, 
 .skills-btn:hover { transform: rotate(0) translateY(-2px); }
 .dark .skills-btn { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 .dark .skills-btn--ghost { background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); }
-.skills-game__msg { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px 12px; text-align: left; font-family: 'Caveat Brush', cursive; font-size: 20px; line-height: 1.25; color: hsl(var(--muted-foreground)); }
+.skills-game__msg { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px 12px; text-align: center; font-family: 'Caveat Brush', cursive; font-size: 20px; line-height: 1.25; color: hsl(var(--muted-foreground)); }
 .skills-game__msg .is-solved { color: #2f7d4f; }
 .skills-score { position: relative; isolation: isolate; display: block; width: min(220px, 70vw); margin: 0; padding: 3px 10px; overflow: hidden; border-radius: 3px;
   font: 600 13px/1.5 'Inter Tight', system-ui, sans-serif; color: hsl(var(--foreground)); background: hsl(var(--muted)); }
@@ -652,3 +652,12 @@ main > section#terminal > .text-center.mb-12 { margin-bottom: clamp(.6rem, 2vh, 
 .is-playing .skill-card ul { gap: 5px; }
 .is-playing .skill-chip { padding: 3px 9px 3px 4px; font-size: 12px; }
 .is-playing .skill-chip__mark { width: 19px; height: 19px; }
+
+/* ===================== Page-level: no sideways scroll, hidden scrollbar ===================== */
+/* clip (not hidden) so body doesn't become a second scroll container */
+html, body { overflow-x: clip; }
+/* the page still scrolls with wheel, touch and keys; just no visible bar */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+/* terminal banner: 64 columns wide, so on phones the font scales with the width to fit on one line each */
+.terminal-banner { white-space: pre; overflow: hidden; }
