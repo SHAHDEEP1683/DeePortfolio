@@ -7,8 +7,10 @@ import type { MouseEvent } from "react";
  */
 export function dropTo(e: MouseEvent<HTMLAnchorElement>) {
   const btn = e.currentTarget;
-  const hash = btn.getAttribute("href") ?? "";
-  const target = hash.startsWith("#") ? document.getElementById(hash.slice(1)) : null;
+  // href is "/#contact" so it also works from other pages; only animate when the section is on this page
+  const url = new URL(btn.getAttribute("href") ?? "", window.location.href);
+  const hash = url.hash;
+  const target = url.pathname === window.location.pathname && hash ? document.getElementById(hash.slice(1)) : null;
   if (!target || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // let new-tab clicks through
   e.preventDefault();
   const go = () => {
