@@ -60,16 +60,17 @@ story = [
     Paragraph("DEEP SHAH", name),
     Paragraph("Java Backend Developer | Java, Spring Boot, AWS", title),
     Paragraph("Ahmedabad, Gujarat, India | +91 98986 69892 | shahdeep.1683@gmail.com", contact),
-    Paragraph("linkedin.com/in/deepshah-java-developer | github.com/SHAHDEEP1683 | deeportfolio16.netlify.app", contact),
+    Paragraph("linkedin.com/in/deepshah-java-developer | github.com/SHAHDEEP1683 | deeportfolio16.vercel.app", contact),
     Spacer(1, 2),
 ]
 
 section(story, "Summary")
 story.append(Paragraph(
-    "Java Backend Developer with hands-on production experience building REST APIs and backend services with "
-    "Java, Spring Boot, Spring Security, PostgreSQL, Redis and RabbitMQ, deployed on AWS with Terraform. "
-    "Built booking, payment and payout workflows for an on-demand services platform and a biometric verification "
-    "system used at examination centres. Focused on secure, reliable and maintainable backend design.", body))
+    "Software Engineer with a strong foundation in Java and Spring Boot, experienced in developing backend "
+    "applications and building RESTful services. Focused on writing clean, maintainable code and designing reliable "
+    "solutions that address real-world business needs. Brings a practical understanding of software development, "
+    "application deployment, and infrastructure automation, with an emphasis on problem-solving, code quality, and "
+    "continuous improvement.", body))
 
 section(story, "Technical Skills")
 skills = [
